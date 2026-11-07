@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 
+## [1.1.9-dev.2] - 2026-11-07
+
+### Fixed
+- `JSONToHTML`: `bold: false` / `italic: false` on a child node now cancels the style inherited from a parent node (emits `font-weight: normal;` / `font-style: normal;`). Previously the child kept the parent's bold/italic. The override is only emitted when there is an inherited style to cancel, so existing output is unchanged otherwise
+- Known limitation: `underlined: false`, `strikethrough: false` and `obfuscated: false` cannot be cancelled inside nested `<span>` elements with CSS and are still inherited
+
+### Changed
+- `JSONToHTML` now has an explicit `string` return type and documents the cancel limitation in JSDoc
+
+### Tests
+- Added `JSONToHTML` style override tests (`test/styleOverride.test.ts`): child `bold:false` / `italic:false`, no output change without inherited style, re-enabling bold in a grandchild, independent bold/italic, non-cancellable flags, exact-output real-world payload shape
+
+
+
 ## [1.1.9-dev.001] - 2026-06-04
 
 ### Fixed

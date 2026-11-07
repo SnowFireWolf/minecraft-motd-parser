@@ -24,13 +24,17 @@ interface InheritedStyle {
 
 /**
  * Convert JSON to HTML.
- * 
+ *
+ * `bold: false` / `italic: false` on a child node cancel a style inherited
+ * from an ancestor. Other flags (underlined / strikethrough / obfuscated)
+ * cannot be cancelled by a nested `<span>`.
+ *
  * @param sourceJson
- * @returns
+ * @returns HTML string
  */
 export default function parseJSONToHTML(
   sourceJson: motdJsonType,
-) {
+): string {
   return renderJSON(sourceJson, {});
 }
 
