@@ -2,6 +2,7 @@ src
 test
 test_self
 jest.config.ts
+tsdown.config.mts
 
 yarn.lock
 

@@ -7,3 +7,4 @@ pnpm-lock.yaml
 yarn.lock
 .idea
 coverage
+pnpm-workspace.yaml

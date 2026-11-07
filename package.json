@@ -14,19 +14,10 @@
     "test:security": "jest --testNamePattern=\"Security Tests\"",
     "test:all": "jest --coverage --verbose",
     "test-self": "ts-node ./src/test.ts",
-    "build": "yarn build:dist && yarn build:declarations",
-    "build:dist": "tsup --format cjs,esm",
+    "build": "pnpm build:dist && pnpm build:declarations",
+    "build:dist": "tsdown",
     "build:declarations": "tsc --emitDeclarationOnly --declaration --outDir types",
     "lint": "eslint \"**/*.ts\""
-  },
-  "tsup": {
-    "entry": [
-      "src/index.ts"
-    ],
-    "splitting": false,
-    "sourcemap": true,
-    "clean": true,
-    "minify": true
   },
   "devDependencies": {
     "@eslint/js": "^9.28.0",
@@ -39,7 +30,7 @@
     "jest": "^29.7.0",
     "ts-jest": "^29.3.4",
     "ts-node": "^10.9.2",
-    "tsup": "^8.5.0",
+    "tsdown": "0.23.7",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.33.0"
   },

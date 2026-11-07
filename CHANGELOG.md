@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - `JSONToHTML` now has an explicit `string` return type and documents the cancel limitation in JSDoc
+- Build: replaced `tsup` (no longer actively maintained) with `tsdown@0.23.7`. Published output is unchanged: `dist/index.js` (CJS), `dist/index.mjs` (ESM) and `types/` (still emitted by `tsc`) keep their names, and the CJS/ESM export shape is identical. Build config moved to `tsdown.config.mts`
 
 ### Tests
 - Added `JSONToHTML` style override tests (`test/styleOverride.test.ts`): child `bold:false` / `italic:false`, no output change without inherited style, re-enabling bold in a grandchild, independent bold/italic, non-cancellable flags, exact-output real-world payload shape
