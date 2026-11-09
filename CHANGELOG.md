@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 
+## [1.1.9] - 2026-11-09
+
+Stable release of the `1.1.9-dev.1` and `1.1.9-dev.2` previews; no code changes since `1.1.9-dev.2`. See those sections below for details.
+
+- `textToHTML` / `textToJSON`: duplicate and simultaneous formatting codes (e.g. `§l§l`, `§l§o`) are now handled correctly (from `1.1.9-dev.1`)
+- `JSONToHTML`: `bold: false` / `italic: false` on a child node now cancels the style inherited from its parent (from `1.1.9-dev.2`)
+- Build: switched from `tsup` to `tsdown`; published files and API are unchanged (from `1.1.9-dev.2`)
+
+
+
 ## [1.1.9-dev.2] - 2026-11-07
 
 ### Fixed
